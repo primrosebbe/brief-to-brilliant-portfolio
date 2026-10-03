@@ -73,7 +73,7 @@ export type Project = {
   cover: string;
 };
 
-export const projects: Project[] = [
+export const projects: [Project, Project, Project, Project] = [
   {
     slug: "avia-beauty",
     number: "01",
