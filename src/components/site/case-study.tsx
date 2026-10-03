@@ -3,7 +3,7 @@ import { ContactCTA, NextProject, Reveal } from "./ui";
 import { projects, type Project } from "@/lib/site";
 
 export function CaseStudyLayout({ project, intro, children }: { project: Project; intro: string; children: ReactNode }) {
-  const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
+  const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length] ?? projects[0];
   return (
     <>
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-32 md:px-10 md:pt-40">
