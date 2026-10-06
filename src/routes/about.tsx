@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Artwork, ContactCTA, PageHero, Reveal } from "@/components/site/ui";
+import { Artwork, PageHero, Reveal } from "@/components/site/ui";
 import { aiTools, bio, img, skills, tools } from "@/lib/site";
 
 const title = "About — Primrose Wilson, Graphic Designer";
@@ -57,7 +57,7 @@ function About() {
           </Reveal>
         </div>
       </section>
-      <ContactCTA />
+      
     </>
   );
 }

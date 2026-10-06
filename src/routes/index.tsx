@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { Artwork, ContactCTA, ProjectCard, Reveal, SectionHeading, Ticker } from "@/components/site/ui";
+import { Artwork, ProjectCard, Reveal, SectionHeading, Ticker } from "@/components/site/ui";
 import { bio, img, projects, services, skills, tools } from "@/lib/site";
 
 const title = "Primrose Wilson | Graphic Designer & Print Designer";
@@ -138,7 +138,7 @@ function Home() {
         </div>
       </section>
 
-      <ContactCTA />
+      
     </>
   );
 }

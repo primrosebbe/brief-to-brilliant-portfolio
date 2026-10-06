@@ -17,7 +17,7 @@ export const Route = createFileRoute("/contact")({
   }),
   component: () => (
     <div className="pt-16">
-      <ContactCTA />
+      
     </div>
   ),
 });
