@@ -41,9 +41,11 @@ function Home() {
             </div>
           </Reveal>
           <Reveal delay={150} className="grid grid-cols-6 gap-3">
-            <Artwork src={img.ivyFlyer} alt="Ivy Beauties 'The Beauty Within' flyer" className="col-span-4 row-span-2 aspect-[4/5] shadow-soft" />
-            <Artwork src={img.aviaIg1} alt="Avia Beauty bridal makeup Instagram post" className="col-span-2 aspect-square" />
-            <Artwork src={img.aviaMagazine} alt="Avia Beauty magazine layout" className="col-span-2 aspect-square" />
+            <Artwork src={img.ivyFlyer} alt="Ivy Beauties 'The Beauty Within' flyer" className="col-span-4 aspect-[4/5] shadow-soft" />
+            <div className="col-span-2 grid grid-rows-2 gap-3">
+              <Artwork src={img.aviaIg1} alt="Avia Beauty bridal makeup Instagram post" className="min-h-0" />
+              <Artwork src={img.aviaMagazine} alt="Avia Beauty magazine layout" className="min-h-0" />
+            </div>
           </Reveal>
         </div>
       </section>
