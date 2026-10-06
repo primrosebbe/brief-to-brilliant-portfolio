@@ -166,7 +166,7 @@
  .hero-portrait img { height: 260px; }
  .hero-portrait figcaption { font-size: 9px; }
  .hero-discipline { padding-top: 120px; font-size: 38px; }
- .hero-vertical { top: 160px; left: 0; right: auto; font-size: 9px; }
+ .hero-vertical { display: none; }
  .hero-note { width: 100%; bottom: 0; }
  .editorial-work { grid-template-columns: 1fr; gap: 36px; }
  .work-entry-2, .work-entry-4 { padding-top: 0; }
