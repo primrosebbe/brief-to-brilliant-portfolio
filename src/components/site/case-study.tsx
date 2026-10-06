@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ContactCTA, NextProject, Reveal } from "./ui";
+import { NextProject, Reveal } from "./ui";
 import { projects, type Project } from "@/lib/site";
 
 export function CaseStudyLayout({ project, intro, children }: { project: Project; intro: string; children: ReactNode }) {
@@ -18,7 +18,7 @@ export function CaseStudyLayout({ project, intro, children }: { project: Project
       </section>
       <div className="mx-auto max-w-7xl px-5 md:px-10">{children}</div>
       <NextProject project={next} />
-      <ContactCTA />
+      
     </>
   );
 }

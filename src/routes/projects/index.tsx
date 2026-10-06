@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ContactCTA, PageHero, ProjectCard, Reveal } from "@/components/site/ui";
+import { PageHero, ProjectCard, Reveal } from "@/components/site/ui";
 import { projects } from "@/lib/site";
 
 const title = "Work — Primrose Wilson Portfolio";
@@ -30,7 +30,7 @@ function Work() {
           </Reveal>
         ))}
       </section>
-      <ContactCTA />
+      
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ContactCTA } from "@/components/site/ui";
+
 
 const title = "Contact — Primrose Wilson, Graphic Designer";
 const description = "Start a branding, poster or print design project with Primrose Wilson in Harare, Zimbabwe. Email or WhatsApp.";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/contact")({
   }),
   component: () => (
     <div className="pt-16">
-      <ContactCTA />
+      
     </div>
   ),
 });

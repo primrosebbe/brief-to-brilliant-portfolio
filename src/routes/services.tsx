@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ContactCTA, PageHero, Reveal } from "@/components/site/ui";
+import { PageHero, Reveal } from "@/components/site/ui";
 import { services } from "@/lib/site";
 
 const title = "Design Services — Primrose Wilson";
@@ -39,7 +39,7 @@ function Services() {
           ))}
         </div>
       </section>
-      <ContactCTA />
+      
     </>
   );
 }
