@@ -12,8 +12,16 @@ import ivyFlyer from "@/assets/work/ivy-flyer.jpg.asset.json";
 import ivyIg from "@/assets/work/ivy-instagram.jpg.asset.json";
 import ivyCard from "@/assets/work/ivy-business-card.jpg.asset.json";
 import ivyLogo from "@/assets/work/ivy-logo-signage.jpg.asset.json";
+import portrait from "@/assets/personal/primrose-portrait.jpeg.asset.json";
+import biryani from "@/assets/work/biryani-poster.png.asset.json";
+import barbecue from "@/assets/work/barbecue-banner.png.asset.json";
+import burger from "@/assets/work/big-burger-banner.png.asset.json";
 
 export const img = {
+  portrait: portrait.url,
+  biryani: biryani.url,
+  barbecue: barbecue.url,
+  burger: burger.url,
   aviaLogo: aviaLogo.url,
   aviaIg1: aviaIg1.url,
   aviaIg2: aviaIg2.url,
@@ -94,17 +102,17 @@ export const projects: [Project, Project, Project, Project] = [
     slug: "posters-flyers",
     number: "03",
     title: "Posters & Flyers",
-    category: "Graphic Design / Promotional Design",
-    summary: "Standalone promotional posters and flyers built on clear hierarchy and expressive typography.",
-    cover: null,
+    category: "Digital Design / Promotional Graphics",
+    summary: "Food-focused promotional design with bold typography, clear hierarchy and an appetite for colour.",
+    cover: img.biryani,
   },
   {
     slug: "print-design",
     number: "04",
     title: "Print Design",
     category: "Print & Large-Format Design",
-    summary: "Banners, stickers and large-format pieces prepared for print production.",
-    cover: null,
+    summary: "Big Burger and Barbecue — promotional graphics brought into the world through large-format banner displays.",
+    cover: img.burger,
   },
 ];
 

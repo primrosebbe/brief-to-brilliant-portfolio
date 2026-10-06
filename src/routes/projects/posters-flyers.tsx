@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ImagePlaceholder, Reveal } from "@/components/site/ui";
+import { Reveal } from "@/components/site/ui";
 import { CaseStudyLayout } from "@/components/site/case-study";
-import { projects } from "@/lib/site";
+import { img, projects } from "@/lib/site";
 
 const title = "Posters & Flyers — Primrose Wilson";
 const description = "Promotional poster, flyer and social graphic design by Primrose Wilson, built on clear hierarchy and expressive typography.";
@@ -22,14 +22,10 @@ export const Route = createFileRoute("/projects/posters-flyers")({
 
 function Posters() {
   return (
-    <CaseStudyLayout project={projects[2]} intro="Promotional posters, flyers and social graphics designed to communicate clearly and look visually appealing.">
-      <div className="grid gap-4 pb-12 sm:grid-cols-2 lg:grid-cols-3">
-        <Reveal><ImagePlaceholder label="Upload Big Burger design" className="aspect-[3/4]" /></Reveal>
-        <Reveal><ImagePlaceholder label="Upload Barbecue design" className="aspect-[3/4]" /></Reveal>
-        <Reveal><ImagePlaceholder label="Upload Worship design" className="aspect-[3/4]" /></Reveal>
-        <Reveal><ImagePlaceholder label="Upload Glow Avelio design" className="aspect-[3/4]" /></Reveal>
-        <Reveal><ImagePlaceholder label="Upload The Encounter Group design" className="aspect-[3/4]" /></Reveal>
-        <Reveal><ImagePlaceholder label="Upload poster" className="aspect-[3/4]" /></Reveal>
+    <CaseStudyLayout project={projects[2]} intro="Digital promotional design with expressive typography, rich colour and a clear visual message.">
+      <div className="grid items-start gap-10 border-t border-border py-10 md:grid-cols-[1.5fr_1fr] md:gap-16">
+        <Reveal><figure><img src={img.biryani} alt="Biryani promotional poster with chicken, rice and bold burgundy typography" className="h-auto w-full" /><figcaption className="label mt-4 text-muted-foreground">01 — Biryani · Digital promotional poster</figcaption></figure></Reveal>
+        <Reveal delay={100} className="md:pt-20"><p className="label text-primary">Digital design</p><h2 className="display mt-4 text-5xl md:text-6xl">An appetite<br />for <em>design.</em></h2><p className="mt-6 max-w-sm text-muted-foreground">Bold type and a generous product image give this food promotion its focus. Burgundy and neutral tones bring the composition together.</p></Reveal>
       </div>
     </CaseStudyLayout>
   );
