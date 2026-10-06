@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Navbar, Footer } from "@/components/site/ui";
+import { Navbar, Footer, ContactCTA } from "@/components/site/ui";
 
 function NotFoundComponent() {
   return (
@@ -126,6 +126,7 @@ function RootComponent() {
       <main>
         <Outlet />
       </main>
+      <ContactCTA />
       <Footer />
     </QueryClientProvider>
   );
