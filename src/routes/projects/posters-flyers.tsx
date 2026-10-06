@@ -29,7 +29,7 @@ function Posters() {
         <Reveal><ImagePlaceholder label="Upload Worship design" className="aspect-[3/4]" /></Reveal>
         <Reveal><ImagePlaceholder label="Upload Glow Avelio design" className="aspect-[3/4]" /></Reveal>
         <Reveal><ImagePlaceholder label="Upload The Encounter Group design" className="aspect-[3/4]" /></Reveal>
-        <Reveal><ImagePlaceholder label="Upload Poster 06 design" className="aspect-[3/4]" /></Reveal>
+        <Reveal><ImagePlaceholder label="Upload poster" className="aspect-[3/4]" /></Reveal>
       </div>
     </CaseStudyLayout>
   );
