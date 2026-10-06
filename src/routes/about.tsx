@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Artwork, PageHero, Reveal } from "@/components/site/ui";
-import { aiTools, bio, img, skills, tools } from "@/lib/site";
+import { ImagePlaceholder, PageHero, Reveal } from "@/components/site/ui";
+import { aiTools, bio, services, skills, tools } from "@/lib/site";
 
 const title = "About — Primrose Wilson, Graphic Designer";
 const description = "Meet Primrose Ruvimbo Wilson, a young graphic and print designer in Harare turning ideas into clean, creative and meaningful visuals.";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="About me" title={<>Primrose<br /><em>Ruvimbo Wilson</em></>} intro="Graphic Designer & Print Designer · Harare, Zimbabwe" />
+      <PageHero eyebrow="About me" title={<>Primrose<br /><em>Ruvimbo Wilson</em></>} intro="Graphic Designer · Harare, Zimbabwe" />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 md:grid-cols-[1.1fr_1fr] md:px-10">
         <Reveal>
           <p className="font-serif text-3xl leading-snug md:text-4xl">{bio}</p>
@@ -30,10 +30,8 @@ function About() {
             My focus is branding, posters, social media and print — design that communicates clearly and holds together across every touchpoint, from a logo to a billboard.
           </p>
         </Reveal>
-        <Reveal delay={120} className="grid grid-cols-2 gap-3">
-          <Artwork src={img.aviaMagazine} alt="Avia Beauty magazine layout" className="col-span-2 aspect-[16/10]" />
-          <Artwork src={img.ivyFlyer} alt="Ivy Beauties services flyer" className="aspect-square" />
-          <Artwork src={img.aviaCard} alt="Avia Beauty business cards" className="aspect-square" />
+        <Reveal delay={120}>
+          <ImagePlaceholder label="Upload portrait photo" className="aspect-[4/5]" />
         </Reveal>
       </section>
 
@@ -53,11 +51,25 @@ function About() {
             <p className="label text-muted-foreground">Design interests</p>
             <p className="mt-6 font-serif text-2xl leading-snug">Beauty and lifestyle branding, feminine and elegant visual directions, promotional posters and large-format print.</p>
             <p className="label mt-10 text-muted-foreground">Education</p>
-            <p className="mt-4 text-sm text-muted-foreground">Details coming soon.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Education details to be added.</p>
+            <p className="label mt-10 text-muted-foreground">Learning & training</p>
+            <p className="mt-4 text-sm text-muted-foreground">Training details to be added.</p>
           </Reveal>
         </div>
       </section>
-      
+
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+        <Reveal><p className="label text-muted-foreground">What I offer</p><h2 className="display mt-4 text-5xl md:text-7xl">Design <em>services</em></h2></Reveal>
+        <ul className="mt-10 border-t border-border">
+          {services.map((s, i) => (
+            <li key={s.name} className="grid gap-2 border-b border-border py-5 md:grid-cols-[80px_1fr_1.2fr] md:items-baseline">
+              <span className="label text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-serif text-2xl md:text-3xl">{s.name}</span>
+              <span className="text-sm text-muted-foreground">{s.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
