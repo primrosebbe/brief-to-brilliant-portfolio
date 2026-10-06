@@ -7,6 +7,8 @@ import { routeTree } from "@/routeTree.gen";
 
 function renderAt(path: string) {
   const queryClient = new QueryClient();
+  // The production document shell owns <html>; unit tests mount only its content.
+  routeTree.update({ shellComponent: ({ children }) => <>{children}</> });
   const router = createRouter({
     routeTree,
     context: { queryClient },
