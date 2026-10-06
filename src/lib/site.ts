@@ -55,13 +55,13 @@ export const tools = ["Affinity", "Figma", "Canva", "Adobe Photoshop", "Adobe Il
 export const aiTools = ["Claude", "ChatGPT"];
 
 export const services = [
-  { name: "Brand Identity", text: "Cohesive visual systems — logo, colour, typography and direction — that keep a brand consistent everywhere." },
-  { name: "Logo Design", text: "Distinctive marks designed to be memorable, flexible and true to the brand's personality." },
-  { name: "Social Media Design", text: "Instagram posts and promotional graphics that communicate clearly and stop the scroll." },
-  { name: "Poster & Flyer Design", text: "Promotional posters and flyers with strong layout, hierarchy and typography." },
-  { name: "Print Design", text: "Print-ready business cards, brochures and magazine layouts prepared with care." },
-  { name: "Billboard & Large-Format", text: "Large-format graphics and signage that stay legible and striking at scale." },
-  { name: "Promotional Design", text: "Campaign visuals and branded materials for launches, offers and services." },
+  { name: "Branding & Logo Design", text: "Distinctive marks designed to be memorable and true to the brand's personality." },
+  { name: "Brand Identity", text: "Cohesive systems of colour, typography and direction that keep a brand consistent." },
+  { name: "Social Media Design", text: "Instagram posts and promotional graphics that communicate clearly." },
+  { name: "Posters & Flyers", text: "Promotional layouts with strong hierarchy and expressive typography." },
+  { name: "Print Design", text: "Print-ready business cards, magazines and brochures prepared with care." },
+  { name: "Banners & Large-Format", text: "Billboards and signage that stay legible and striking at scale." },
+  { name: "Promotional Design", text: "Campaign visuals for launches, offers and services." },
 ];
 
 export type Project = {
@@ -70,7 +70,7 @@ export type Project = {
   title: string;
   category: string;
   summary: string;
-  cover: string;
+  cover: string | null;
 };
 
 export const projects: [Project, Project, Project, Project] = [
@@ -95,16 +95,16 @@ export const projects: [Project, Project, Project, Project] = [
     number: "03",
     title: "Posters & Flyers",
     category: "Graphic Design / Promotional Design",
-    summary: "Promotional posters, flyers and social graphics built on clear hierarchy and expressive typography.",
-    cover: img.ivyFlyer,
+    summary: "Standalone promotional posters and flyers built on clear hierarchy and expressive typography.",
+    cover: null,
   },
   {
     slug: "print-design",
     number: "04",
     title: "Print Design",
     category: "Print & Large-Format Design",
-    summary: "Business cards, magazine layouts, billboards and signage prepared for print and large-format production.",
-    cover: img.aviaCard,
+    summary: "Banners, stickers and large-format pieces prepared for print production.",
+    cover: null,
   },
 ];
 
