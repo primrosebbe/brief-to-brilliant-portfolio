@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ImagePlaceholder, PageHero, Reveal } from "@/components/site/ui";
-import { aiTools, bio, services, skills, tools } from "@/lib/site";
+import { PageHero, Reveal } from "@/components/site/ui";
+import { aiTools, bio, img, services, skills, tools } from "@/lib/site";
 
 const title = "About — Primrose Wilson, Graphic Designer";
 const description = "Meet Primrose Ruvimbo Wilson, a young graphic and print designer in Harare turning ideas into clean, creative and meaningful visuals.";
@@ -31,7 +31,11 @@ function About() {
           </p>
         </Reveal>
         <Reveal delay={120}>
-          <ImagePlaceholder label="Upload portrait photo" className="aspect-[4/5]" />
+          <figure className="about-portrait">
+            <span className="portrait-initial" aria-hidden="true">P.</span>
+            <img src={img.portrait} alt="Primrose Ruvimbo Wilson in a black suit" className="relative aspect-[3/4] w-full object-cover object-top" />
+            <figcaption className="label mt-4 text-primary">Primrose Ruvimbo Wilson · Harare</figcaption>
+          </figure>
         </Reveal>
       </section>
 

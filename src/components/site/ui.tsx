@@ -162,25 +162,19 @@ export function Statement() {
 
 export function ContactCTA() {
   return (
-    <section id="work-together" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-16 md:px-10 md:py-24">
-      <Reveal>
-        <div className="grid overflow-hidden rounded-sm border border-border md:grid-cols-[1.1fr_1fr]">
-          <div className="flex flex-col justify-center bg-secondary p-8 md:p-14">
-            <p className="label text-muted-foreground">Get in touch</p>
-            <h2 className="display mt-5 text-5xl md:text-7xl">
-              Let's create<br />something<br /><em>meaningful.</em>
-            </h2>
-          </div>
-          <div className="bg-espresso p-8 text-espresso-foreground md:p-14">
-            <p className="max-w-sm text-lg">Have a design project, brand or creative idea in mind? Let's work together.</p>
-            <ul className="mt-8 space-y-5 text-sm">
-              <li className="flex items-center gap-4"><Mail className="size-4 shrink-0" /><a className="break-all hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              <li className="flex items-center gap-4"><Phone className="size-4 shrink-0" /><a className="hover:underline" href={`https://wa.me/${contact.phoneIntl}`}>{contact.phone} · Phone / WhatsApp</a></li>
-              <li className="flex items-center gap-4"><MapPin className="size-4 shrink-0" />{contact.location}</li>
+    <section id="work-together" className="scroll-mt-16 bg-espresso text-espresso-foreground">
+      <Reveal className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <p className="label text-espresso-foreground/70">04 — Work together</p>
+        <div className="mt-7 grid gap-10 md:grid-cols-[1.5fr_1fr] md:items-end">
+          <h2 className="display text-6xl md:text-8xl">Let's make<br />something<br /><em className="text-primary">good.</em></h2>
+          <div>
+            <p className="max-w-sm text-lg text-espresso-foreground/80">Have a brand, campaign or print project in mind? I'd love to hear about it.</p>
+            <a href={`mailto:${contact.email}?subject=New%20project`} className="btn-dark mt-6">Work together <ArrowUpRight className="size-4" /></a>
+            <ul className="mt-8 space-y-4 text-sm">
+              <li className="flex items-center gap-3"><Mail className="size-4 shrink-0" /><a className="break-all hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li className="flex items-center gap-3"><Phone className="size-4 shrink-0" /><a className="hover:underline" href={`https://wa.me/${contact.phoneIntl}`}>{contact.phone} · WhatsApp</a></li>
+              <li className="flex items-center gap-3"><MapPin className="size-4 shrink-0" />{contact.location}</li>
             </ul>
-            <a href={`mailto:${contact.email}?subject=New%20project`} className="mt-10 inline-flex items-center gap-3 rounded-full bg-background px-6 py-4 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-foreground transition-transform hover:-translate-y-0.5">
-              Start a project <ArrowUpRight className="size-4" />
-            </a>
           </div>
         </div>
       </Reveal>

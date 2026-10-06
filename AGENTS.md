@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep shared portfolio copy and asset URLs in the central site content module so homepage previews and project galleries stay consistent.
+- Keep the shared navigation, contact section and footer in the root layout so every project provides the same contact path.
+- Use CDN asset pointers for uploaded artwork and portraits so media stays out of the source repository.

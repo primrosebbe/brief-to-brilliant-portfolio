@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { Artwork, ProjectCard, Reveal, SectionHeading, Statement } from "@/components/site/ui";
+import { Reveal, SectionHeading, Statement } from "@/components/site/ui";
 import { img, projects } from "@/lib/site";
 
 const title = "Primrose Wilson | Graphic Designer & Print Designer";
@@ -24,30 +24,15 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="mx-auto max-w-7xl px-5 pb-12 pt-24 md:px-10 md:pb-16 md:pt-32">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
-          <Reveal>
-            <p className="label text-muted-foreground">Graphic Designer · Harare, Zimbabwe</p>
-            <h1 className="display mt-4 text-[3.4rem] sm:text-7xl md:text-8xl xl:text-[7.5rem]">
-              Primrose<br /><em className="font-normal">Wilson</em>
-            </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
-              I create thoughtful visual identities, promotional designs and print-ready visuals that help brands communicate with confidence.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#selected-work" className="btn-dark">View my work <ArrowUpRight className="size-4" /></a>
-              <a href="#work-together" className="btn-line">Work together</a>
-            </div>
-          </Reveal>
-          <Reveal delay={150} className="grid grid-cols-6 gap-3">
-            <Artwork src={img.ivyFlyer} alt="Ivy Beauties 'The Beauty Within' flyer" className="col-span-4 aspect-[4/5] shadow-soft" />
-            <div className="col-span-2 grid grid-rows-2 gap-3">
-              <Artwork src={img.aviaIg1} alt="Avia Beauty bridal makeup Instagram post" className="min-h-0" />
-              <Artwork src={img.aviaMagazine} alt="Avia Beauty magazine layout" className="min-h-0" />
-            </div>
-          </Reveal>
-        </div>
+      <section className="personal-hero mx-auto max-w-7xl px-5 md:px-10">
+        <div className="hero-topline label flex justify-between gap-4 border-b border-border pb-4 text-muted-foreground"><span>Independent graphic designer</span><span>Harare, Zimbabwe</span></div>
+        <Reveal className="hero-composition">
+          <div className="hero-greeting"><p className="label text-primary">Hello there.</p><h1 className="display mt-3">I'm <em>Primrose.</em></h1></div>
+          <figure className="hero-portrait"><img src={img.portrait} alt="Primrose Wilson, graphic designer, wearing a black suit" fetchPriority="high" /><figcaption className="label">01 — The designer</figcaption></figure>
+          <p className="hero-discipline">GRAPHIC<br /><span>DESIGNER</span></p>
+          <div className="hero-note"><p className="text-sm leading-relaxed text-muted-foreground">I create thoughtful visual identities, bold graphic compositions and print designs that give ideas a visual voice.</p><div className="mt-5 flex flex-wrap items-center gap-5"><a href="#selected-work" className="btn-dark">View my work <ArrowUpRight className="size-4" /></a><a href="#work-together" className="label border-b border-foreground pb-1">Work together</a></div></div>
+          <span className="hero-vertical label" aria-hidden="true">A visual voice, with intention.</span>
+        </Reveal>
       </section>
 
       <Statement />
@@ -55,13 +40,29 @@ function Home() {
       {/* SELECTED WORK */}
       <section id="selected-work" className="scroll-mt-16">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
-          <SectionHeading eyebrow="Portfolio" title={<>Selected <em>work</em></>} />
-          <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">
+          <SectionHeading eyebrow="02 — Portfolio" title={<>Selected <em>work</em></>} intro="A selection of identities, campaigns and print pieces created with intention." />
+          <div className="editorial-work mt-12">
             {projects.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 2) * 100}><ProjectCard project={p} /></Reveal>
+              <Reveal key={p.slug} className={`work-entry work-entry-${i + 1}`} delay={(i % 2) * 80}>
+                <Link to={`/projects/${p.slug}`} className="group block">
+                  <div className="mb-4 flex items-end justify-between gap-4 border-t border-border pt-4"><div><p className="label text-primary">Project {p.number}</p><h3 className="mt-2 text-4xl md:text-5xl">{p.title}</h3></div><ArrowUpRight className="size-6 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></div>
+                  <div className={`work-visual ${i === 1 ? "work-pair" : ""}`}>
+                    <img src={p.cover ?? ""} alt={`${p.title} — ${p.category}`} loading="lazy" className="transition-transform duration-700 group-hover:scale-[1.025]" />
+                    {i === 1 && <img src={img.ivyFlyer} alt="Ivy Beauties flyer design" loading="lazy" />}
+                  </div>
+                  <div className="mt-4 flex flex-wrap justify-between gap-3"><p className="label text-muted-foreground">{p.category}</p><span className="label border-b border-primary pb-1 text-primary">View project</span></div>
+                  <p className="mt-3 max-w-lg text-sm text-muted-foreground">{p.summary}</p>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
+      </section>
+      <section className="border-t border-border">
+        <Reveal className="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:grid-cols-[1fr_2fr] md:px-10 md:py-16">
+          <p className="label text-primary">03 — A little about me</p>
+          <div><p className="font-serif text-3xl leading-snug md:text-4xl">A graphic designer passionate about creating visual identities, promotional designs and print pieces that communicate clearly and feel distinctive.</p><Link to="/about" className="label mt-6 inline-flex items-center gap-3 border-b border-primary pb-2 text-primary">Read more <ArrowUpRight className="size-4" /></Link></div>
+        </Reveal>
       </section>
     </>
   );
