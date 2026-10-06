@@ -1,4 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -8,7 +9,12 @@ import { routeTree } from "@/routeTree.gen";
 function renderAt(path: string) {
   const queryClient = new QueryClient();
   // The production document shell owns <html>; unit tests mount only its content.
-  routeTree.update({ shellComponent: ({ children }) => <>{children}</> });
+  Object.assign(routeTree.options, { shellComponent: ({ children }: { children: ReactNode }) => <>{children}</> });
+  vi.stubGlobal("IntersectionObserver", class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  });
   const router = createRouter({
     routeTree,
     context: { queryClient },
@@ -20,6 +26,7 @@ function renderAt(path: string) {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 // Assert only that the router mounts and paints, never page content:
