@@ -161,7 +161,7 @@
 .about-portrait { position: relative; margin: 0 24px; }
 .portrait-initial { position: absolute; z-index: 1; right: -28px; bottom: 10px; font-family: var(--font-serif); font-size: 180px; line-height: 1; color: var(--primary); pointer-events: none; }
 @media (max-width: 1023px) {
- .hero-portrait { grid-column: 6 / 10; }
+ .hero-portrait { grid-column: 5 / 9; }
  .hero-note { grid-column: 9 / 13; }
  .hero-vertical { display: none; }
 }
