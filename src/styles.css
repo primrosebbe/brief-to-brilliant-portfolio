@@ -173,7 +173,7 @@
  .hero-greeting h1 em { display: block; }
  .hero-portrait { grid-column: 2 / 7; grid-row: 2; margin-top: 0; }
  .hero-portrait figcaption { font-size: 9px; }
- .hero-discipline { grid-column: 1 / 7; grid-row: 3; margin-top: -70px; }
+ .hero-discipline { grid-column: 1 / 7; grid-row: 3; margin-top: -60px; z-index: 3; }
  .hero-note { grid-column: 1 / 7; grid-row: 4; }
  .editorial-work { grid-template-columns: 1fr; gap: 36px; }
  .work-entry-2, .work-entry-4 { padding-top: 0; }
