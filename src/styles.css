@@ -184,3 +184,7 @@
  .about-portrait { margin: 0 14px 0 0; }
  .portrait-initial { right: -16px; font-size: 130px; }
 }
+@media (max-width: 767px) {
+ .personal-hero .hero-split { grid-template-columns: 1fr; margin-top: 32px; gap: 40px; }
+ .personal-hero .hero-split .hero-portrait { margin: 0 auto; max-width: 340px; }
+}
