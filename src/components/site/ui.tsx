@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin } from "lucide-react";
 import { contact, type Project } from "@/lib/site";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -46,11 +47,15 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
+          <ThemeToggle />
           <a href="#work-together" className="btn-dark !px-5 !py-3">Work together</a>
         </div>
-        <button className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-3 md:hidden">
+          <ThemeToggle />
+          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </nav>
       {open && (
         <div className="border-t border-border bg-background px-5 pb-8 pt-4 md:hidden">
