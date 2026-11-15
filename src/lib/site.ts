@@ -48,9 +48,10 @@ export const bio =
   "Hello! I'm Primrose Ruvimbo Wilson, a young graphic designer passionate about turning ideas into clean, creative and meaningful visuals. I enjoy working on brands, posters, social media designs and digital experiences that communicate clearly and look visually appealing.";
 
 export const homeCopy = {
-  intro: "I create thoughtful visual identities, bold graphic compositions and print designs that give ideas a visual voice.",
-  workIntro: "A selection of identities, campaigns and print pieces created with intention.",
-  about: "A graphic designer passionate about creating visual identities, promotional designs and print pieces that communicate clearly and feel distinctive.",
+  intro: "Thoughtful identities. Expressive graphics. Design that comes to life, on screen and in print.",
+  workIntro: "A considered collection of identities, campaigns and printed pieces.",
+  about: "I'm Primrose Ruvimbo Wilson, a graphic designer and digital marketer based in Harare. My work brings together visual identity, digital campaigns and hands-on printing experience.",
+  training: "My training at Uncommon.org, digital marketing skills and practical printing experience inform the way I take an idea from its first composition to its final format.",
 };
 
 export const skills = [
@@ -123,3 +124,40 @@ export const projects: [Project, Project, Project, Project] = [
 ];
 
 export const disciplines = ["Branding", "Print Design", "Social Media", "Posters", "Flyers", "Large-Format Design"];
+
+export type DesignCategory = "Brand identities" | "Posters & flyers" | "Print & large-format";
+export type PortfolioArtwork = {
+  id: string;
+  title: string;
+  medium: string;
+  category: DesignCategory;
+  src: string;
+  alt: string;
+  project: Project["slug"];
+};
+
+export const designCategories: DesignCategory[] = ["Brand identities", "Posters & flyers", "Print & large-format"];
+
+export const portfolioArtwork: PortfolioArtwork[] = [
+  { id: "avia-signage", title: "Avia Beauty", medium: "Brand identity · Signage", category: "Brand identities", src: img.aviaLogo, alt: "Avia Beauty monogram displayed on building signage", project: "avia-beauty" },
+  { id: "biryani", title: "Colonial Biryani", medium: "Digital promotional poster", category: "Posters & flyers", src: img.biryani, alt: "Colonial Biryani chicken and rice promotional poster", project: "posters-flyers" },
+  { id: "burger", title: "Big Burger", medium: "Large-format banner · Mockup", category: "Print & large-format", src: img.burger, alt: "Big Burger promotional design on a freestanding banner display", project: "print-design" },
+  { id: "ivy-signage", title: "Ivy Beauties", medium: "Visual identity · Signage", category: "Brand identities", src: img.ivyLogo, alt: "Ivy Beauties lotus brand mark on building signage", project: "ivy-beauties" },
+  { id: "ivy-flyer", title: "The beauty within", medium: "Ivy Beauties · Flyer", category: "Posters & flyers", src: img.ivyFlyer, alt: "Ivy Beauties The Beauty Within promotional flyer", project: "ivy-beauties" },
+  { id: "barbecue", title: "Barbecue House", medium: "Promotional print · Mockup", category: "Print & large-format", src: img.barbecue, alt: "Barbecue House chicken promotion on a metal banner frame", project: "print-design" },
+  { id: "avia-magazine", title: "Glow with confidence", medium: "Avia Beauty · Magazine", category: "Print & large-format", src: img.aviaMagazine, alt: "Avia Beauty magazine cover designs", project: "avia-beauty" },
+  { id: "ivy-cards", title: "A considered identity", medium: "Ivy Beauties · Business cards", category: "Brand identities", src: img.ivyCard, alt: "Ivy Beauties makeup artist business card mockup", project: "ivy-beauties" },
+];
+
+export const creativeProcess = [
+  { title: "Listen & discover", text: "Start with the idea, the audience and the message. Establish what the design needs to communicate before deciding how it should look." },
+  { title: "Shape the direction", text: "Explore references, typography, colour and composition. Build a visual direction that feels right for the brand and its audience." },
+  { title: "Design & refine", text: "Develop the artwork, test the hierarchy and refine the details. Keep the message clear across the different applications." },
+  { title: "Bring it to life", text: "Prepare the final visuals for their destination, from a social campaign to a printed piece or large-format display." },
+];
+
+export const campaignCopy = {
+  title: "Avia Beauty",
+  category: "Social media campaign",
+  summary: "A beauty identity carried into the everyday. Coordinated service and bridal makeup visuals, with a consistent voice across the feed.",
+};

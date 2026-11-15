@@ -15,3 +15,5 @@
 - Use CDN asset pointers for uploaded artwork and portraits so media stays out of the source repository.
 - Use the shared ProjectEntry for homepage and work-index previews so editorial variations and artwork proportions remain consistent.
 - Define interface colours through three base OKLCH tokens and semantic mixtures in the global stylesheet so light and dark themes share the same palette.
+- Keep artwork filtering and the accessible artwork viewer in shared editorial sections driven by central artwork records, so gallery images and project links cannot drift apart.
+- Keep the main editorial page sections unframed and reuse their dedicated content routes, so the new homepage and direct page visits share one presentation.

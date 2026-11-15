@@ -17,6 +17,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         editorial: "rounded-none border-b border-primary bg-transparent px-0 text-primary shadow-none hover:border-foreground hover:text-foreground",
+        gallery: "h-auto w-full flex-col items-stretch justify-start gap-0 whitespace-normal rounded-none bg-transparent p-0 text-left shadow-none hover:bg-transparent",
+        filter: "rounded-none border-b border-transparent bg-transparent px-0 text-muted-foreground shadow-none hover:text-foreground data-[active=true]:border-primary data-[active=true]:text-primary",
       },
       size: {
         default: "h-9 px-4 py-2",
