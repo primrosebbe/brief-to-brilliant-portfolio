@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, ProjectCard, Reveal } from "@/components/site/ui";
+import { PageHero } from "@/components/site/ui";
+import { ProjectEntry } from "@/components/site/project-entry";
 import { projects } from "@/lib/site";
 
 const title = "Work — Primrose Wilson Portfolio";
@@ -23,11 +24,9 @@ function Work() {
   return (
     <>
       <PageHero eyebrow="Portfolio" title={<>Selected <em>work</em></>} intro="A selection of branding, graphic and print design projects." />
-      <section className="mx-auto grid max-w-7xl gap-x-10 gap-y-16 px-5 pb-10 md:grid-cols-2 md:px-10">
+      <section className="editorial-work mx-auto max-w-7xl px-5 pb-16 md:px-10">
         {projects.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 2) * 100} className={i % 2 ? "md:mt-24" : ""}>
-            <ProjectCard project={p} tall={i % 3 !== 0} />
-          </Reveal>
+          <ProjectEntry key={p.slug} project={p} index={i} />
         ))}
       </section>
       

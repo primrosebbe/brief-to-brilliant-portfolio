@@ -1,5 +1,5 @@
 # Portfolio refinement
-- [x] Integrate the supplied portrait into a personal editorial homepage and About page.
-- [x] Add the supplied digital poster and print banners to their project galleries.
-- [x] Refine selected work and final contact section without rebuilding the site.
-- [x] Check page details, artwork loading, navigation and mobile layout.
+- [x] Apply the strict warm-white, black and deep-rose palette in light and dark modes.
+- [x] Refine the portrait-first introduction and add restrained rose line details.
+- [x] Unify selected work with varied two-column editorial project presentation.
+- [x] Verify artwork, navigation, page details and desktop/mobile layouts.

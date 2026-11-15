@@ -47,6 +47,12 @@ export const contact = {
 export const bio =
   "Hello! I'm Primrose Ruvimbo Wilson, a young graphic designer passionate about turning ideas into clean, creative and meaningful visuals. I enjoy working on brands, posters, social media designs and digital experiences that communicate clearly and look visually appealing.";
 
+export const homeCopy = {
+  intro: "I create thoughtful visual identities, bold graphic compositions and print designs that give ideas a visual voice.",
+  workIntro: "A selection of identities, campaigns and print pieces created with intention.",
+  about: "A graphic designer passionate about creating visual identities, promotional designs and print pieces that communicate clearly and feel distinctive.",
+};
+
 export const skills = [
   "Logo Design",
   "Branding Design",

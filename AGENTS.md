@@ -13,3 +13,5 @@
 - Keep shared portfolio copy and asset URLs in the central site content module so homepage previews and project galleries stay consistent.
 - Keep the shared navigation, contact section and footer in the root layout so every project provides the same contact path.
 - Use CDN asset pointers for uploaded artwork and portraits so media stays out of the source repository.
+- Use the shared ProjectEntry for homepage and work-index previews so editorial variations and artwork proportions remain consistent.
+- Define interface colours through three base OKLCH tokens and semantic mixtures in the global stylesheet so light and dark themes share the same palette.

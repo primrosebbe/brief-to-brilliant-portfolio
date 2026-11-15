@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin } from "lucide-react";
 import { contact, type Project } from "@/lib/site";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { Button } from "@/components/ui/button";
+import { RoseDetail } from "./rose-detail";
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +40,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10" aria-label="Main">
-        <Link to="/" className="label text-[0.75rem] tracking-[0.3em]" onClick={() => setOpen(false)}>
+        <Link to="/" className="label text-[0.75rem]" onClick={() => setOpen(false)}>
           Primrose Wilson
         </Link>
         <div className="hidden items-center gap-9 md:flex">
@@ -48,13 +50,13 @@ export function Navbar() {
             </Link>
           ))}
           <ThemeToggle />
-          <a href="#work-together" className="btn-dark !px-5 !py-3">Work together</a>
+          <Button asChild className="label h-10 rounded-full bg-action px-5 text-action-foreground hover:bg-foreground hover:text-background"><a href="#work-together">Work together <ArrowUpRight /></a></Button>
         </div>
         <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
-          <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          </Button>
         </div>
       </nav>
       {open && (
@@ -64,7 +66,7 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
-          <a href="#work-together" onClick={() => setOpen(false)} className="btn-dark mt-6">Work together</a>
+          <Button asChild className="label mt-6 h-11 rounded-full bg-action px-6 text-action-foreground"><a href="#work-together" onClick={() => setOpen(false)}>Work together <ArrowUpRight /></a></Button>
         </div>
       )}
     </header>
@@ -152,13 +154,15 @@ export function ProjectCard({ project, className = "", tall = false }: { project
 
 export function Statement() {
   return (
-    <section className="bg-espresso text-espresso-foreground">
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-14 md:grid-cols-[1.4fr_1fr] md:items-end md:px-10 md:py-20">
+    <section className="border-t border-border">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[1.4fr_1fr] md:items-end md:px-10 md:py-20">
         <Reveal>
+          <p className="label mb-6 text-muted-foreground">03 — My approach</p>
           <p className="display text-5xl md:text-7xl">Design that speaks<br /><em>before words do.</em></p>
         </Reveal>
         <Reveal delay={100}>
-          <p className="max-w-sm text-espresso-foreground/75">Clear hierarchy, considered typography and colour with intent — so every piece communicates at a glance.</p>
+          <RoseDetail className="statement-rose mb-6 ml-auto" />
+          <p className="max-w-sm text-muted-foreground">Clear hierarchy, considered typography and colour with intent — so every piece communicates at a glance.</p>
         </Reveal>
       </div>
     </section>
@@ -171,10 +175,10 @@ export function ContactCTA() {
       <Reveal className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
         <p className="label text-espresso-foreground/70">04 — Work together</p>
         <div className="mt-7 grid gap-10 md:grid-cols-[1.5fr_1fr] md:items-end">
-          <h2 className="display text-6xl md:text-8xl">Let's make<br />something<br /><em className="text-primary">good.</em></h2>
+          <h2 className="display text-6xl md:text-8xl">Let's make<br />something<br /><em className="border-b border-action">good.</em></h2>
           <div>
             <p className="max-w-sm text-lg text-espresso-foreground/80">Have a brand, campaign or print project in mind? I'd love to hear about it.</p>
-            <a href={`mailto:${contact.email}?subject=New%20project`} className="btn-dark mt-6">Work together <ArrowUpRight className="size-4" /></a>
+            <Button asChild className="label mt-6 h-12 rounded-full bg-action px-6 text-action-foreground hover:bg-espresso-foreground hover:text-espresso"><a href={`mailto:${contact.email}?subject=New%20project`}>Work together <ArrowUpRight /></a></Button>
             <ul className="mt-8 space-y-4 text-sm">
               <li className="flex items-center gap-3"><Mail className="size-4 shrink-0" /><a className="break-all hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>
               <li className="flex items-center gap-3"><Phone className="size-4 shrink-0" /><a className="hover:underline" href={`https://wa.me/${contact.phoneIntl}`}>{contact.phone} · WhatsApp</a></li>
