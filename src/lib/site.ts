@@ -161,3 +161,31 @@ export const campaignCopy = {
   category: "Social media campaign",
   summary: "A beauty identity carried into the everyday. Coordinated service and bridal makeup visuals, with a consistent voice across the feed.",
 };
+
+// Reference-led page copy and previews share the same original asset records.
+export const referenceCopy = {
+  greeting: "HELLO, I'M PRIMROSE",
+  intro: "Thoughtful brands. Expressive visuals. Ideas brought to life, on screen and in print.",
+  aboutTitle: "A little instinct. A lot of intention.",
+  about: homeCopy.about,
+  training: homeCopy.training,
+  featuredTitle: "A selection of work, made with intention.",
+  featuredIntro: "From the first mark to the final print. Explore my work in branding, digital design and print.",
+  disciplineTitle: "Design, beyond a single format.",
+};
+
+export const workFilters = ["All", "Branding", "Digital", "Print"] as const;
+export type WorkFilter = (typeof workFilters)[number];
+export function getFeaturedProjects(filter: WorkFilter): Project[] {
+  if (filter === "Branding") return projects.filter((project) => project.slug === "avia-beauty" || project.slug === "ivy-beauties");
+  if (filter === "Digital") return projects.filter((project) => project.slug === "posters-flyers");
+  if (filter === "Print") return projects.filter((project) => project.slug === "print-design");
+  return projects.filter((project) => project.slug !== "print-design");
+}
+
+export const disciplinePreviews = [
+  { title: "Brand identities", text: "Distinctive marks. A considered visual language.", src: img.aviaLogo, alt: "Avia Beauty brand identity signage", project: "avia-beauty", icon: "brand" },
+  { title: "Digital & social", text: "Campaign visuals with a clear, consistent voice.", src: img.ivyIg, alt: "Ivy Beauties social media artwork", project: "ivy-beauties", icon: "digital" },
+  { title: "Posters & flyers", text: "Expressive type. An unmistakable message.", src: img.biryani, alt: "Colonial Biryani promotional poster", project: "posters-flyers", icon: "poster" },
+  { title: "Print & large-format", text: "From a small detail to a bigger impression.", src: img.burger, alt: "Big Burger large-format banner display mockup", project: "print-design", icon: "print" },
+] satisfies { title: string; text: string; src: string; alt: string; project: Project["slug"]; icon: string }[];

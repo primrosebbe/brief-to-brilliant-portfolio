@@ -5,6 +5,7 @@ import { contact, type Project } from "@/lib/site";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { RoseDetail } from "./rose-detail";
+import { SignatureMark, Wave } from "./wave";
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,35 +39,35 @@ const navLinks = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10" aria-label="Main">
-        <Link to="/" className="label text-[0.75rem]" onClick={() => setOpen(false)}>
-          Primrose Wilson
+    <header className="site-header">
+      <nav className="reference-container site-nav" aria-label="Main">
+        <Link to="/" className="site-wordmark" onClick={() => setOpen(false)}>
+          <SignatureMark /><span className="truncate">Primrose Wilson</span>
         </Link>
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="site-nav-links">
           {navLinks.map((l) => (
-            <Link key={l.to} to={l.to} className="label text-muted-foreground transition-colors hover:text-foreground" activeOptions={{ exact: true }} activeProps={{ className: "text-foreground" }}>
+            <Link key={l.to} to={l.to} activeOptions={{ exact: true }}>
               {l.label}
             </Link>
           ))}
           <ThemeToggle />
-          <Button asChild className="label h-10 rounded-full bg-action px-5 text-action-foreground hover:bg-foreground hover:text-background"><a href="#work-together">Work together <ArrowUpRight /></a></Button>
+          <Button asChild variant="ocean" className="nav-cta"><a href="#work-together">Work together <ArrowUpRight /></a></Button>
         </div>
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="mobile-nav-actions">
           <ThemeToggle />
-          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </Button>
         </div>
       </nav>
       {open && (
-        <div className="border-t border-border bg-background px-5 pb-8 pt-4 md:hidden">
+        <div className="mobile-menu md:hidden" id="mobile-navigation">
           {navLinks.map((l) => (
-            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-serif text-3xl">
+            <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>
               {l.label}
             </Link>
           ))}
-          <Button asChild className="label mt-6 h-11 rounded-full bg-action px-6 text-action-foreground"><a href="#work-together" onClick={() => setOpen(false)}>Work together <ArrowUpRight /></a></Button>
+          <Button asChild variant="ocean" className="mt-5"><a href="#work-together" onClick={() => setOpen(false)}>Work together <ArrowUpRight /></a></Button>
         </div>
       )}
     </header>
@@ -75,24 +76,16 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-secondary/60">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 md:px-10">
-        <div>
-          <p className="font-serif text-3xl">Primrose Wilson</p>
-          <p className="label mt-2 text-muted-foreground">Graphic Designer</p>
-        </div>
-        <div className="flex flex-wrap gap-x-8 gap-y-3">
+    <footer className="site-footer">
+      <div className="reference-container footer-spread">
+        <p>© 2026 Primrose Wilson · Graphic &amp; Print Designer</p>
+        <div className="footer-links">
           {navLinks.map((l) => (
-            <Link key={l.to} to={l.to} className="label hover:text-muted-foreground">{l.label}</Link>
+            <Link key={l.to} to={l.to}>{l.label}</Link>
           ))}
-          <a href="#work-together" className="label hover:text-muted-foreground">Work Together</a>
-        </div>
-        <div className="space-y-2 text-sm md:text-right">
-          <a href={`mailto:${contact.email}`} className="block break-all hover:underline">{contact.email}</a>
-          <a href={`https://wa.me/${contact.phoneIntl}`} className="block hover:underline">{contact.phone}</a>
+          <a href="#work-together">Work Together</a>
         </div>
       </div>
-      <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">© 2026 Primrose Wilson. All rights reserved.</p>
     </footer>
   );
 }
@@ -171,21 +164,19 @@ export function Statement() {
 
 export function ContactCTA() {
   return (
-    <section id="work-together" className="scroll-mt-16 bg-espresso text-espresso-foreground">
-      <Reveal className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
-        <p className="label text-espresso-foreground/70">04 — Work together</p>
-        <div className="mt-7 grid gap-10 md:grid-cols-[1.5fr_1fr] md:items-end">
-          <h2 className="display text-6xl md:text-8xl">Let's make<br />something<br /><em className="border-b border-action">good.</em></h2>
-          <div>
-            <p className="max-w-sm text-lg text-espresso-foreground/80">Have a brand, campaign or print project in mind? I'd love to hear about it.</p>
-            <Button asChild className="label mt-6 h-12 rounded-full bg-action px-6 text-action-foreground hover:bg-espresso-foreground hover:text-espresso"><a href={`mailto:${contact.email}?subject=New%20project`}>Work together <ArrowUpRight /></a></Button>
-            <ul className="mt-8 space-y-4 text-sm">
-              <li className="flex items-center gap-3"><Mail className="size-4 shrink-0" /><a className="break-all hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              <li className="flex items-center gap-3"><Phone className="size-4 shrink-0" /><a className="hover:underline" href={`https://wa.me/${contact.phoneIntl}`}>{contact.phone} · WhatsApp</a></li>
-              <li className="flex items-center gap-3"><MapPin className="size-4 shrink-0" />{contact.location}</li>
+    <section id="work-together" className="contact-section">
+      <Wave className="contact-top-wave" variant="soft" />
+      <Reveal className="reference-container contact-reference-grid">
+          <div><p className="eyebrow text-primary">Work together</p><h2>Good ideas deserve<br /><em>great design.</em></h2><p className="handwritten">New ideas.<br />Real possibilities.</p></div>
+          <div className="contact-reference-copy">
+            <p>Have a brand, campaign or print project in mind? I'd love to hear about it.</p>
+            <Button asChild variant="ocean"><a href={`mailto:${contact.email}?subject=New%20project`}>Let's talk <ArrowUpRight /></a></Button>
+            <ul>
+              <li><Mail className="size-3.5 shrink-0" /><a className="hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li><Phone className="size-3.5 shrink-0" /><a className="hover:underline" href={`https://wa.me/${contact.phoneIntl}`}>{contact.phone} · WhatsApp</a></li>
+              <li><MapPin className="size-3.5 shrink-0" />{contact.location}</li>
             </ul>
           </div>
-        </div>
       </Reveal>
     </section>
   );
@@ -193,11 +184,11 @@ export function ContactCTA() {
 
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: string }) {
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-12 pt-32 md:px-10 md:pb-16 md:pt-40">
+    <section className="reference-container page-edition">
       <Reveal>
         <p className="label text-muted-foreground">{eyebrow}</p>
-        <h1 className="display mt-5 text-6xl md:text-8xl lg:text-9xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+        <h1>{title}</h1>
+        {intro && <p className="page-intro">{intro}</p>}
       </Reveal>
     </section>
   );

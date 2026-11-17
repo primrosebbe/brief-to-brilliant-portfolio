@@ -45,7 +45,7 @@ function ArtworkViewer({ artworks, selected, onSelect }: { artworks: PortfolioAr
             <div className="viewer-image"><img src={artwork.src} alt={artwork.alt} /></div>
             <div className="viewer-footer">
               <div className="flex shrink-0 items-center gap-3"><Button variant="outline" size="icon" aria-label="Previous artwork" title="Previous artwork" onClick={() => move(-1)}><ArrowLeft /></Button><span className="label tabular-nums">{(selected ?? 0) + 1} / {artworks.length}</span><Button variant="outline" size="icon" aria-label="Next artwork" title="Next artwork" onClick={() => move(1)}><ArrowRight /></Button></div>
-              <Button variant="editorial" asChild className="label"><Link to="/projects/$" params={{ _splat: artwork.project }} onClick={() => onSelect(null)}>View project <ArrowUpRight /></Link></Button>
+              <Button variant="editorial" asChild className="label"><Link to={`/projects/${artwork.project}`} onClick={() => onSelect(null)}>View project <ArrowUpRight /></Link></Button>
             </div>
           </>}
         </Dialog.Content>
@@ -76,7 +76,7 @@ export function DesignGallery({ compact = false }: { compact?: boolean }) {
             </Button>
           </Reveal>)}
         </div>
-        {compact && <div className="section-end"><span className="label text-muted-foreground">A closer look at the details</span><Button variant="editorial" className="label" asChild><Link to="/design">Explore the gallery <ArrowUpRight /></Link></Button></div>}
+        {compact && <div className="section-end"><span className="label text-muted-foreground">A closer look at the details</span><Button variant="editorial" className="label" asChild><Link to="/projects">Explore the gallery <ArrowUpRight /></Link></Button></div>}
       </div>
       <ArtworkViewer artworks={artworks} selected={selected} onSelect={setSelected} />
     </section>

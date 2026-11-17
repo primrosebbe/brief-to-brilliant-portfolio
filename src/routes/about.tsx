@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Reveal } from "@/components/site/ui";
-import { aiTools, bio, img, services, skills, tools } from "@/lib/site";
+import { aiTools, bio, homeCopy, img, services, skills, tools } from "@/lib/site";
 
 const title = "About — Primrose Wilson, Graphic Designer";
 const description = "Meet Primrose Ruvimbo Wilson, a young graphic and print designer in Harare turning ideas into clean, creative and meaningful visuals.";
@@ -55,9 +55,9 @@ function About() {
             <p className="label text-muted-foreground">Design interests</p>
             <p className="mt-6 font-serif text-2xl leading-snug">Beauty and lifestyle branding, feminine and elegant visual directions, promotional posters and large-format print.</p>
             <p className="label mt-10 text-muted-foreground">Education</p>
-            <p className="mt-4 text-sm text-muted-foreground">Education details to be added.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Training at Uncommon.org</p>
             <p className="label mt-10 text-muted-foreground">Learning & training</p>
-            <p className="mt-4 text-sm text-muted-foreground">Training details to be added.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{homeCopy.training}</p>
           </Reveal>
         </div>
       </section>

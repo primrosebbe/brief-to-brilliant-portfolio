@@ -19,6 +19,10 @@ const buttonVariants = cva(
         editorial: "rounded-none border-b border-primary bg-transparent px-0 text-primary shadow-none hover:border-foreground hover:text-foreground",
         gallery: "h-auto w-full flex-col items-stretch justify-start gap-0 whitespace-normal rounded-none bg-transparent p-0 text-left shadow-none hover:bg-transparent",
         filter: "rounded-none border-b border-transparent bg-transparent px-0 text-muted-foreground shadow-none hover:text-foreground data-[active=true]:border-primary data-[active=true]:text-primary",
+        ocean: "rounded-full bg-action text-action-foreground shadow-none hover:bg-action/90",
+        sea: "rounded-full bg-seafoam text-ocean shadow-none hover:bg-seafoam/85",
+        category: "rounded-full border border-border bg-transparent text-muted-foreground shadow-none hover:bg-background hover:text-foreground data-[active=true]:border-action data-[active=true]:bg-action data-[active=true]:text-action-foreground",
+        circle: "rounded-full bg-background text-foreground shadow-none hover:bg-seafoam hover:text-ocean",
       },
       size: {
         default: "h-9 px-4 py-2",

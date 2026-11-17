@@ -1,6 +1,5 @@
-# New editorial portfolio
-- [ ] Replace the homepage with a new portrait introduction and seven editorial sections.
-- [ ] Rebuild project presentations, design galleries, biography and the shared contact layout.
-- [ ] Retain the three-colour palette, dark mode, original artwork and minimal navigation.
-- [ ] Verify project browsing, gallery controls, contact links and desktop/mobile layouts.
-- [ ] Add SwiftExchange Finance and Tafara Aura campaigns when their original artwork is supplied.
+# Reference-led portfolio redesign
+- [x] Match the supplied layout with a photographic introduction, curved transitions and collage biography.
+- [x] Add the asymmetric filtered project section and four image-led discipline tiles using original artwork.
+- [x] Apply the reference's ocean colours and typography to shared navigation, contact and project pages; preserve dark mode.
+- [x] Verify project browsing, filters, original artwork loading, contact links and desktop/mobile layouts.
