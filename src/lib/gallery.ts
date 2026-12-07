@@ -9,7 +9,6 @@ import printing from "@/assets/work/professional/large-format-printing.jpg.asset
 import beautyBillboard from "@/assets/work/personal/beauty-billboard.jpg.asset.json";
 import barbecuePoster from "@/assets/work/personal/barbecue-house-poster.jpg.asset.json";
 import burgerPoster from "@/assets/work/personal/big-burger-poster.jpg.asset.json";
-import luce from "@/assets/work/personal/luce-glow.jpg.asset.json";
 
 export type GalleryDesign = {
   id: string;
@@ -33,7 +32,6 @@ export const professionalWork: GalleryDesign[] = [
 ];
 
 export const personalWork: GalleryDesign[] = [
-  { id: "luce-glow", title: "Luce — Glow", category: "Product poster concept", description: "Self-initiated skincare advertisement concept.", src: luce.url, alt: "Luce moisturiser Glow product poster concept", width: 735, height: 919 },
   { id: "barbecue-house-poster", title: "Barbecue House", category: "Promotional flyer concept", description: "Self-initiated restaurant promotion concept.", src: barbecuePoster.url, alt: "Barbecue House weekend feast flyer concept", width: 864, height: 1080 },
   { id: "big-burger-poster", title: "Big Burger", category: "Promotional flyer concept", description: "Self-initiated fast-food promotion concept.", src: burgerPoster.url, alt: "Big Burger promotional flyer concept", width: 763, height: 1080 },
   { id: "beauty-billboard", title: "Beauty for every occasion", category: "Billboard concept", description: "Uncommissioned billboard concept for a beauty brand.", src: beautyBillboard.url, alt: "Beauty for every occasion billboard mockup", width: 1080, height: 719 },
