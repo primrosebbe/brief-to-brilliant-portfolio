@@ -18,3 +18,4 @@
 - Keep artwork filtering and the accessible artwork viewer in shared editorial sections driven by central artwork records, so gallery images and project links cannot drift apart.
 - Keep reference-inspired homepage sections in one shared presentation module driven by central portfolio records, so artwork, filters and project destinations remain consistent.
 - Generate wave dividers as small inline SVG source and keep hero photography separate from decorative layers, so curves resize cleanly without altering original artwork.
+- Keep professional and personal gallery designs as records in src/lib/gallery.ts rendered by the shared DesignGallerySection, so new uploads need only one record.

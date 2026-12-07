@@ -403,3 +403,29 @@
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* Professional & personal galleries */
+.work-gallery { padding-block: 64px; }
+.work-gallery[data-tinted="true"] { background: var(--secondary); }
+.work-gallery-heading { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; align-items: end; margin-bottom: 36px; }
+.work-gallery-heading h2 { font-size: 38px; line-height: 1.12; margin-top: 10px; }
+.work-gallery-heading p:not(.eyebrow) { font-size: 13px; line-height: 1.8; color: var(--muted-foreground); max-width: 440px; }
+.work-gallery-note { margin-top: 10px; font-weight: 600; color: var(--primary) !important; }
+.work-gallery-grid { columns: 2; column-gap: 28px; }
+.work-gallery-item { break-inside: avoid; margin-bottom: 28px; }
+.work-gallery-card { display: block; width: 100%; text-align: left; cursor: zoom-in; border-radius: 8px; }
+.work-gallery-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.work-gallery-image { position: relative; display: block; overflow: hidden; border-radius: 8px; background: var(--card); box-shadow: 0 14px 34px -22px color-mix(in oklab, var(--palette-ocean) 55%, transparent); }
+.work-gallery-image img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.work-gallery-card:hover .work-gallery-image img { transform: scale(1.02); }
+.work-gallery-open { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--background); color: var(--primary); }
+.work-gallery-caption { display: grid; gap: 4px; padding: 14px 2px 0; }
+.work-gallery-title { font-size: 18px; font-weight: 600; color: var(--foreground); }
+.work-gallery-text { font-size: 13px; line-height: 1.6; color: var(--muted-foreground); }
+@media (max-width: 760px) {
+  .work-gallery { padding-block: 48px; }
+  .work-gallery-heading { grid-template-columns: 1fr; gap: 14px; }
+  .work-gallery-heading h2 { font-size: 31px; }
+  .work-gallery-grid { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .work-gallery-image img { transition: none; } }
